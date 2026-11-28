@@ -32,6 +32,8 @@ export default function BabyApp() {
   const [babyForm, setBabyForm] = useState({ name: "", date_of_birth: today(), time_of_birth: "", sex: "", birth_weight_kg: "", birth_height_cm: "", birth_head_circumference_cm:"",blood_group:"",birth_hospital:"",pediatrician_name:"",pediatrician_phone:"",pediatrician_clinic:"",allergies:"",special_notes:"" });
   const configured = isSupabaseConfigured;
 
+  useEffect(()=>{if(!notice)return;const timer=window.setTimeout(()=>setNotice(""),5000);return()=>window.clearTimeout(timer)},[notice]);
+
   useEffect(() => {
     if (!supabase) { setAuthReady(true); return; }
     let active = true;
