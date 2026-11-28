@@ -5,7 +5,9 @@ A mobile-first Next.js and Supabase starter for two parents to keep baby care re
 ## What is ready in this build
 
 - Supabase email/password sign-up, sign-in, sign-out, and password reset.
+- Google sign-in through Supabase OAuth (requires enabling Google in Supabase Auth).
 - Family setup and invitation links that are hashed in the database, single-use, and expire after seven days.
+- Shared family team cards showing each invited parent's name, role, and email; each parent can edit only their own details.
 - Baby profile creation and editing; date-based age display.
 - Family-scoped PostgreSQL row-level security and private Storage policies.
 - Create, edit, and delete for growth, feeding, diaper, sleep, purchase, health note, milestone, and diary text records.
@@ -22,11 +24,19 @@ A mobile-first Next.js and Supabase starter for two parents to keep baby care re
 
 1. In Windows PowerShell, install dependencies: `npm.cmd install` (`npm.cmd` avoids a stale global PowerShell shim when plain `npm` is unavailable). On macOS/Linux, use `npm install`.
 2. Copy `.env.example` to `.env.local` and fill in the Supabase **Project URL** and **publishable key** (`sb_publishable_...`) from the Connect dialog or Settings → API Keys.
-3. In Supabase → SQL Editor, run `supabase/migrations/202611160001_initial_schema.sql`.
+3. In Supabase → SQL Editor, run `supabase/migrations/202611160001_initial_schema.sql`, then `supabase/migrations/202611280002_family_parent_profiles.sql`.
 4. In Supabase → Authentication → URL Configuration, add your local app URL `http://localhost:3000` to the allowed redirect URLs. Configure email confirmation to your preference.
 5. Start the app with `npm.cmd run dev` in Windows PowerShell (`npm run dev` on macOS/Linux) and open `http://localhost:3000`.
 
 For the second parent, create an invitation in Settings, copy the private link, and send it directly to them. They sign up or sign in using that link. Invitation acceptance is performed by the database RPC after authentication.
+
+### Enable Google sign-in
+
+1. In Google Cloud Console, create an OAuth client with application type **Web application**. Add your local and production app origins as authorized JavaScript origins.
+2. In Supabase → Authentication → Providers → Google, enable Google and enter the OAuth client ID and client secret. Copy the Supabase callback URL shown on that page into the Google OAuth client's **Authorized redirect URIs**.
+3. In Supabase → Authentication → URL Configuration, allow `http://localhost:3000` and your production app URL as redirect URLs. Never put the Google client secret in `.env.local`, Vercel environment variables, or frontend code; keep it in Supabase's Google provider settings.
+
+See the [Supabase Google sign-in guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-google) for the current Google Console screens and callback URL details.
 
 ## Data safety
 
