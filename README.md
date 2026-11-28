@@ -12,6 +12,7 @@ A mobile-first Next.js and Supabase starter for two parents to keep baby care re
 - Family-scoped PostgreSQL row-level security and private Storage policies.
 - Create, edit, and delete for growth, feeding, diaper, sleep, purchase, health note, milestone, and diary text records.
 - Dashboard summaries for daily feeds, breastfeeding duration, bottle volume, diaper counts, sleep, purchases, latest measurements, and recent activity.
+- Parent-entered vaccination tracking and doctor appointment management, with the next scheduled visit and dose surfaced on Overview.
 - CSV export for currently visible module data.
 - PWA manifest, app icon, and a service worker that caches only the public icon (never authenticated pages or family records).
 

@@ -6,7 +6,7 @@ export const isSupabaseConfigured = Boolean(url && key && !url.includes("your-pr
 export const supabase = isSupabaseConfigured ? createClient(url!, key!, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
 
 export type Baby = { id: string; name: string; date_of_birth: string; time_of_birth?: string | null; sex?: string | null; birth_weight_kg?: number | null; birth_height_cm?: number | null; photo_path?: string | null };
-export type LogType = "growth_records" | "feeding_records" | "diaper_records" | "sleep_records" | "purchases" | "health_records" | "milestones" | "diary_entries";
+export type LogType = "growth_records" | "feeding_records" | "diaper_records" | "sleep_records" | "purchases" | "health_records" | "vaccinations" | "appointments" | "milestones" | "diary_entries";
 
 export function ageLabel(dob: string, now = new Date()) {
   const birth = new Date(`${dob}T12:00:00`);
